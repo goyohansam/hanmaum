@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EAF4FD">
+  <title>한마음 국어 공부방</title>
+  <meta property="og:title" content="한마음 국어 공부방">
+  <meta property="og:description" content="한마음교육봉사단 다문화엄마학교">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23C9EDD6'/%3E%3Cpath d='M50 34C43 27 29 25 17 29v42c12-4 26-2 33 5 7-7 21-9 33-5V29c-12-4-26-2-33 5z' fill='%23fff' stroke='%231E6A45' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ground: #EAF4FD;
+      --ink: #2E2A35;
+      --sub: #5F6C80;
+      --gap: clamp(12px, 2.8vmin, 24px);
+      --cardmax: 360px;
+      --fs-name: clamp(1.3rem, 4.4vmin, 2.1rem);
+      --fs-desc: clamp(1rem, 2.6vmin, 1.2rem);
+      --pad: clamp(12px, 2.6vmin, 24px);
+      --in-gap: clamp(4px, 1.2vmin, 10px);
+      /* 타일 안에서 그림을 뺀 나머지(이름 두 줄 + 설명 + 여백)의 높이 */
+      --rest: calc(var(--fs-name) * 2.4 + var(--fs-desc) * 1.4 + var(--pad) * 2 + var(--in-gap) * 2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      background-color: var(--ground);
+      background-image: radial-gradient(#ffffff 2.2px, transparent 2.6px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: "Gowun Dodum", "Apple SD Gothic Neo", "Noto Sans KR",
+        "Malgun Gothic", sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 3.4vmin, 32px);
+      padding:
+        calc(clamp(16px, 3.6vmin, 36px) + env(safe-area-inset-top))
+        calc(clamp(16px, 3.6vmin, 36px) + env(safe-area-inset-right))
+        calc(clamp(16px, 3.6vmin, 36px) + env(safe-area-inset-bottom))
+        calc(clamp(16px, 3.6vmin, 36px) + env(safe-area-inset-left));
+    }
+
+    /* ── 머리말 ── */
+    .top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1.4vmin, 12px);
+      text-align: center;
+    }
+
+    .org {
+      margin: 0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--sub);
+      font-size: clamp(0.8rem, 2.3vmin, 1rem);
+      word-break: keep-all;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 8vmin, 3.6rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .hint {
+      margin: 0;
+      color: var(--sub);
+      font-size: clamp(1rem, 2.8vmin, 1.25rem);
+    }
+
+    /* ── 메뉴 타일 ── */
+    .grid {
+      --rows: var(--rows-p, 2);
+      flex: 1 1 auto;
+      max-height: calc(var(--rows) * var(--cardmax) + (var(--rows) - 1) * var(--gap) + 10px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(calc(var(--rest) + 60px), 1fr);
+      gap: var(--gap);
+      margin: 0;
+      padding: 0 0 10px;
+      list-style: none;
+    }
+
+    .grid li {
+      min-width: 0;
+      animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    @supports (container-type: size) {
+      .grid li { container-type: size; }
+    }
+
+    .card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--in-gap);
+      padding: var(--pad);
+      border-radius: clamp(22px, 4.2vmin, 36px);
+      background: var(--fill);
+      box-shadow: 0 7px 0 var(--deep);
+      color: var(--ink);
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .card:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 var(--deep);
+    }
+
+    .card:focus-visible {
+      outline: 4px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 0 var(--deep);
+      }
+      .card:hover:active {
+        transform: translateY(5px);
+        box-shadow: 0 2px 0 var(--deep);
+      }
+      .card:hover .pic svg { animation: wiggle 0.55s ease; }
+    }
+
+    .pic {
+      flex: none;
+      width: clamp(66px, 19vmin, 136px);
+      width: clamp(56px, min(58cqw, 100cqh - var(--rest)), 150px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--tone);
+    }
+    .pic svg { width: 78%; height: 78%; display: block; }
+
+    .name {
+      min-height: 2.4em;
+      display: flex;
+      align-items: center;
+      font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: var(--fs-name);
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .desc {
+      color: var(--tone);
+      font-size: var(--fs-desc);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .c-green  { --fill: #C9EDD6; --deep: #8ECFA8; --tone: #1E6A45; }
+    .c-orange { --fill: #FFD8BF; --deep: #F2A97F; --tone: #94400F; }
+    .c-yellow { --fill: #FFE9A8; --deep: #EBC456; --tone: #7A5600; }
+    .c-purple { --fill: #DDD8FB; --deep: #B1A7EE; --tone: #4A3EA3; }
+    .c-blue   { --fill: #C6DDFA; --deep: #94BBEC; --tone: #1F549A; }
+    .c-pink   { --fill: #FBCFE0; --deep: #EE9DBB; --tone: #A0345F; }
+
+    .foot {
+      margin: 0;
+      text-align: center;
+      color: var(--sub);
+      font-size: clamp(0.85rem, 2.3vmin, 1rem);
+    }
+
+    .oops {
+      margin: 0;
+      padding: 20px;
+      border-radius: 20px;
+      background: #ffffff;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* ── 가로 화면: 한 줄로 ── */
+    @media (orientation: landscape) and (min-width: 560px) {
+      :root { --cardmax: 420px; }
+      .grid {
+        --rows: var(--rows-l, 1);
+        grid-template-columns: repeat(var(--cols-l, 4), minmax(0, 1fr));
+      }
+    }
+
+    /* ── 가로로 눕힌 스마트폰: 높이가 낮을 때 ── */
+    @media (orientation: landscape) and (max-height: 480px) {
+      .hint, .foot { display: none; }
+      .top { flex-direction: row; justify-content: center; gap: 12px; }
+      h1 { font-size: clamp(1.6rem, 8vmin, 2.2rem); }
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0); }
+      30% { transform: rotate(-9deg); }
+      65% { transform: rotate(7deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .grid li, .card:hover .pic svg { animation: none; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <p class="org">한마음교육봉사단 · 다문화엄마학교</p>
+      <h1>국어 공부방</h1>
+      <p class="hint">공부할 곳을 눌러요</p>
+    </header>
+
+    <ul class="grid" id="menu" aria-label="공부방"></ul>
+
+    <p class="foot">함께 하면 할 수 있어요</p>
+  </div>
+
+  <script>
+    (function () {
+      var COLORS = {
+        "초록": "c-green", "주황": "c-orange", "노랑": "c-yellow",
+        "보라": "c-purple", "파랑": "c-blue", "분홍": "c-pink"
+      };
+      var COLOR_ORDER = ["초록", "주황", "노랑", "보라", "파랑", "분홍"];
+
+      function face(x, y, k) {
+        return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' +
+          '<ellipse cx="-13" cy="5.5" rx="4.6" ry="3" fill="#FF9DB0" opacity=".8"/>' +
+          '<ellipse cx="13" cy="5.5" rx="4.6" ry="3" fill="#FF9DB0" opacity=".8"/>' +
+          '<circle cx="-8" cy="0" r="2.7" fill="#33262B"/>' +
+          '<circle cx="8" cy="0" r="2.7" fill="#33262B"/>' +
+          '<path d="M-4 4.5Q0 8.6 4 4.5" fill="none" stroke="#33262B" stroke-width="2.2" stroke-linecap="round"/>' +
+          '</g>';
+      }
+
+      var S = 'stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"';
+
+      var ICONS = {
+        "돋보기":
+          '<line x1="65" y1="65" x2="85" y2="85" ' + S + ' stroke-width="11"/>' +
+          '<circle cx="44" cy="44" r="30" fill="#fff" ' + S + ' stroke-width="5"/>' +
+          '<path d="M24 38a21 21 0 0 1 11-13" fill="none" stroke="#CFE6FB" stroke-width="4" stroke-linecap="round"/>' +
+          face(44, 45, 1.2),
+        "말풍선":
+          '<path d="M50 14C73 14 90 27 90 45S73 76 50 76c-5 0-9.5-.6-14-2L20 86l4-19C15 61.5 10 53.5 10 45 10 27 27 14 50 14Z" fill="#fff" ' + S + ' stroke-width="5"/>' +
+          face(50, 43, 1.25),
+        "연필":
+          '<g transform="rotate(18 50 52)">' +
+          '<path d="M34 72 50 95 66 72Z" fill="#FFE6C7" ' + S + ' stroke-width="4.5"/>' +
+          '<path d="M45.5 88.5 50 95l4.5-6.5Z" fill="currentColor" ' + S + ' stroke-width="2"/>' +
+          '<rect x="34" y="27" width="32" height="45" fill="#FFD45E" ' + S + ' stroke-width="4.5"/>' +
+          '<rect x="34" y="18" width="32" height="9" fill="#DCE1E8" ' + S + ' stroke-width="4.5"/>' +
+          '<path d="M34 18v-4a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v4Z" fill="#FF9DB0" ' + S + ' stroke-width="4.5"/>' +
+          face(50, 46, 0.85) +
+          '</g>',
+        "책":
+          '<path d="M50 31C42 23 26 21 12 25v48c14-4 30-2 38 6 8-8 24-10 38-6V25c-14-4-30-2-38 6Z" fill="#fff" ' + S + ' stroke-width="5"/>' +
+          '<path d="M50 31v9M50 68v11" fill="none" ' + S + ' stroke-width="4"/>' +
+          face(50, 50, 1.2) +
+          '<path d="M80 13c-5-4-3.5-8.5 0-6 3.5-2.5 5 2 0 6Z" fill="#FF8FA8" stroke="#FF8FA8" stroke-width="3" stroke-linejoin="round"/>',
+        "별":
+          '<polygon points="50,12 61.5,36 87,40 68.5,58 73,84 50,71.5 27,84 31.5,58 13,40 38.5,36" fill="#FFE27A" ' + S + ' stroke-width="5"/>' +
+          face(50, 50, 0.9)
+      };
+
+      function show(list) {
+        var box = document.getElementById("menu");
+        var n = list.length;
+        var colsL = Math.min(n, 4);
+        box.style.setProperty("--rows-p", Math.ceil(n / 2));
+        box.style.setProperty("--cols-l", colsL);
+        box.style.setProperty("--rows-l", Math.ceil(n / colsL));
+
+        list.forEach(function (m, i) {
+          var li = document.createElement("li");
+          li.style.setProperty("--i", i);
+
+          var a = document.createElement("a");
+          a.className = "card " + (COLORS[m.color] || COLORS[COLOR_ORDER[i % COLOR_ORDER.length]]);
+          a.href = m.link;
+
+          var pic = document.createElement("span");
+          pic.className = "pic";
+          pic.setAttribute("aria-hidden", "true");
+          pic.innerHTML = '<svg viewBox="0 0 100 100">' + (ICONS[m.icon] || ICONS["별"]) + '</svg>';
+
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = m.name;
+
+          a.appendChild(pic);
+          a.appendChild(name);
+
+          if (m.desc) {
+            var desc = document.createElement("span");
+            desc.className = "desc";
+            desc.textContent = m.desc;
+            a.appendChild(desc);
+          }
+
+          li.appendChild(a);
+          box.appendChild(li);
+        });
+      }
+
+      function oops() {
+        var p = document.createElement("p");
+        p.className = "oops";
+        p.textContent = "메뉴를 불러오지 못했어요. links.js 파일을 확인해 주세요.";
+        document.getElementById("menu").replaceWith(p);
+      }
+
+      // 주소 뒤에 시각을 붙여, 링크를 고치면 바로 새 내용이 보이게 한다.
+      var s = document.createElement("script");
+      s.src = "links.js?t=" + Date.now();
+      s.onload = function () {
+        if (typeof MENUS !== "undefined" && MENUS.length) show(MENUS);
+        else oops();
+      };
+      s.onerror = oops;
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
