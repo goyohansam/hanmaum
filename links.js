@@ -36,6 +36,6 @@ var MENUS = [
     desc:  "책 읽기",
     icon:  "책",
     color: "보라",
-    link:  "https://script.google.com/macros/s/AKfycbx2ley06RLR7rl1TUMSzK3E_PPlRJxEgUTJkMTad5-5bTOMZ5k5Y9buyCAcYiK_aNMC/exec"
+    link:  "https://goyohansam.github.io/hamkke-reading/"
   }
 ];
