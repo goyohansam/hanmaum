@@ -22,7 +22,7 @@ var MENUS = [
     desc:  "우리말 표현",
     icon:  "말풍선",
     color: "주황",
-    link:  "https://script.google.com/macros/s/AKfycbyPRtuss-JGFNHgL2Buz04iXeaYao7-G1OBiwF-RmEfFeEh-1IcQ5DEO9o8Or_cvKQt0w/exec"
+    link:  "https://goyohansam.github.io/idiom/"
   },
   {
     name:  "또박또박 받아쓰기",
