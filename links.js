@@ -15,7 +15,7 @@ var MENUS = [
     desc:  "낱말 배우기",
     icon:  "돋보기",
     color: "초록",
-    link:  "https://script.google.com/macros/s/AKfycbw1ZIdXfHgLUK-mIAfStSABjYdNjN970td1mFnpWfBtGEIjcysRItcOeXxfDYyFmi1leg/exec"
+    link:  "https://goyohansam.github.io/words/"
   },
   {
     name:  "관용표현",
