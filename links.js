@@ -29,7 +29,7 @@ var MENUS = [
     desc:  "듣고 쓰기",
     icon:  "연필",
     color: "노랑",
-    link:  "https://script.google.com/macros/s/AKfycbwLnby3AcZxz7zzJ-gay7HBMYnB8fqtmzl9lW5LGvKtuz4nTHR7bkhLYxJqKvHILkRv/exec"
+    link:  "https://goyohansam.github.io/ddobak/"
   },
   {
     name:  "함께 독서",
